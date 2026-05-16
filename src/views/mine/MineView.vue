@@ -14,11 +14,11 @@
       <template v-else>
         <section class="mine__hero">
           <img
-            v-if="avatarDisplay"
-            class="mine__avatar"
-            :src="avatarDisplay"
-            :alt="displayName"
-            referrerpolicy="no-referrer"
+              v-if="avatarDisplay"
+              class="mine__avatar"
+              :src="avatarDisplay"
+              :alt="displayName"
+              referrerpolicy="no-referrer"
           />
           <div v-else class="mine__avatar mine__avatar--ph" aria-hidden="true">
             {{ displayInitial }}
@@ -44,18 +44,25 @@
           <router-link :to="{ name: 'search' }" class="mine__btn mine__btn--ghost">搜索</router-link>
         </div>
 
-        <!-- <section v-if="likedPlaylistId || likeTrackCount" class="mine__section">
+        <section v-if="likedPlaylistId || likeTrackCount" class="mine__section">
           <h2 class="mine__h2">我喜欢的音乐</h2>
-          <p class="mine__desc">
-            已红心约 <strong>{{ likeTrackCount }}</strong> 首
-            <template v-if="likedPlaylistId">
-              
-              <router-link :to="{ name: 'playlist', params: { id: likedPlaylistId } }" class="mine__inline-link">
-                打开歌单
-              </router-link>
-            </template>
-          </p>
-        </section> -->
+          <router-link v-if="likedPlaylistId" :to="{ name: 'playlist', params: { id: likedPlaylistId } }" class="mine-liked-card">
+            <img v-if="likedPlaylistCover" :src="coverUrl(likedPlaylistCover)" :alt="likedPlaylistName" class="mine-liked-cover" referrerpolicy="no-referrer" />
+            <div class="mine-liked-info">
+              <h3 class="mine-liked-name">
+                {{ likedPlaylistName }}
+              </h3>
+              <p class="mine__desc">
+                已红心约
+                <strong>{{ likeTrackCount }}</strong>
+                首
+              </p>
+              <span class="mine__inline-link">
+                打开歌单 →
+            </span>
+            </div>
+          </router-link>
+        </section>
 
         <section v-if="createdList.length" class="mine__section">
           <h2 class="mine__h2">创建的歌单</h2>
@@ -64,11 +71,11 @@
               <router-link :to="{ name: 'playlist', params: { id: p.id } }" class="mine__card-link">
                 <div class="mine__cover-wrap">
                   <img
-                    class="mine__cover"
-                    :src="coverUrl(p.coverImgUrl)"
-                    :alt="p.name"
-                    referrerpolicy="no-referrer"
-                    loading="lazy"
+                      class="mine__cover"
+                      :src="coverUrl(p.coverImgUrl)"
+                      :alt="p.name"
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
                   />
                   <span class="mine__count">{{ formatCount(p.playCount) }}</span>
                 </div>
@@ -85,11 +92,11 @@
               <router-link :to="{ name: 'playlist', params: { id: p.id } }" class="mine__card-link">
                 <div class="mine__cover-wrap">
                   <img
-                    class="mine__cover"
-                    :src="coverUrl(p.coverImgUrl)"
-                    :alt="p.name"
-                    referrerpolicy="no-referrer"
-                    loading="lazy"
+                      class="mine__cover"
+                      :src="coverUrl(p.coverImgUrl)"
+                      :alt="p.name"
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
                   />
                   <span class="mine__count">{{ formatCount(p.playCount) }}</span>
                 </div>
@@ -104,11 +111,11 @@
           <ul class="mine__follow">
             <li v-for="u in followUsers" :key="u.userId" class="mine__follow-item">
               <img
-                class="mine__follow-avatar"
-                :src="coverUrl(u.avatarUrl)"
-                alt=""
-                referrerpolicy="no-referrer"
-                loading="lazy"
+                  class="mine__follow-avatarbaf"
+                  :src="coverUrl(u.avatarUrl)"
+                  alt=""
+                  referrerpolicy="no-referrer"
+                  loading="lazy"
               />
               <span class="mine__follow-name">{{ u.nickname || u.nickName || '—' }}</span>
             </li>
@@ -120,11 +127,11 @@
           <ul class="mine__follow">
             <li v-for="a in followArtists" :key="a.id" class="mine__follow-item">
               <img
-                class="mine__follow-avatar"
-                :src="coverUrl(a.picUrl || a.img1v1Url)"
-                :alt="a.name"
-                referrerpolicy="no-referrer"
-                loading="lazy"
+                  class="mine__follow-avatar"
+                  :src="coverUrl(a.picUrl || a.img1v1Url)"
+                  :alt="a.name"
+                  referrerpolicy="no-referrer"
+                  loading="lazy"
               />
               <span class="mine__follow-name">{{ a.name }}</span>
             </li>
@@ -138,11 +145,11 @@
               <div class="mine__card-link mine__card-link--static">
                 <div class="mine__cover-wrap">
                   <img
-                    class="mine__cover"
-                    :src="coverUrl(al.picUrl)"
-                    :alt="al.name"
-                    referrerpolicy="no-referrer"
-                    loading="lazy"
+                      class="mine__cover"
+                      :src="coverUrl(al.picUrl)"
+                      :alt="al.name"
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
                   />
                 </div>
                 <p class="mine__card-name">{{ al.name }}</p>
@@ -156,9 +163,9 @@
 </template>
 
 <script setup>
-import { computed, ref, watch } from 'vue'
-import { useStore } from 'vuex'
-import { neteaseImageUrl } from '@/utils/netease'
+import {computed, ref, watch} from 'vue'
+import {useStore} from 'vuex'
+import {neteaseImageUrl} from '@/utils/netease'
 import {
   fetchAlbumSublist,
   fetchArtistSublist,
@@ -192,6 +199,9 @@ const followArtists = ref([])
 const albumSubs = ref([])
 const likeTrackCount = ref(0)
 const likedPlaylistId = ref(null)
+const likedPlaylistCover = ref('')
+const likedPlaylistName = ref('')
+
 
 const avatarDisplay = computed(() => {
   const fromDetail = userDetail.value?.profile?.avatarUrl
@@ -201,9 +211,9 @@ const avatarDisplay = computed(() => {
 
 const signatureDisplay = computed(() => {
   return (
-    userDetail.value?.profile?.signature ||
-    store.getters.userSignature ||
-    ''
+      userDetail.value?.profile?.signature ||
+      store.getters.userSignature ||
+      ''
   )
 })
 
@@ -228,15 +238,15 @@ const subStats = computed(() => {
     ['电台', s.djRadioCount]
   ]
   return map
-    .filter(([, v]) => v != null && v !== '')
-    .map(([label, value]) => ({ label, value }))
+      .filter(([, v]) => v != null && v !== '')
+      .map(([label, value]) => ({label, value}))
 })
 
 const createdList = computed(() =>
-  allPlaylists.value.filter((p) => p && p.subscribed !== true)
+    allPlaylists.value.filter((p) => p && p.subscribed !== true)
 )
 const collectedList = computed(() =>
-  allPlaylists.value.filter((p) => p && p.subscribed === true)
+    allPlaylists.value.filter((p) => p && p.subscribed === true)
 )
 
 function coverUrl(u) {
@@ -274,9 +284,22 @@ function pickLikeIds(body) {
   return body.ids || body.data || []
 }
 
-function findLikedPlaylistId(list) {
-  const hit = list.find((p) => /我喜欢的音乐|我喜欢的歌/i.test(p.name || ''))
-  return hit?.id ?? null
+function findLikedPlaylist(list) {
+
+  // 红心歌单 specialType = 5
+  const liked = list.find(
+      item => item.specialType === 5
+  )
+
+  if (liked) return liked
+
+  // 兜底
+  return list.find(
+      item =>
+          /我喜欢的音乐|我喜欢的歌|liked/i.test(
+              item?.name || ''
+          )
+  ) || null
 }
 
 function resetLists() {
@@ -311,17 +334,31 @@ async function loadMine() {
     if (dRes.status === 'fulfilled') userDetail.value = dRes.value
 
     if (plRes.status === 'fulfilled') {
+
       const list = pickPlaylists(plRes.value)
+
       allPlaylists.value = list
-      likedPlaylistId.value = findLikedPlaylistId(list)
+
+      // 获取红心歌单对象
+      const likedPlaylist = findLikedPlaylist(list)
+
+      // 保存信息
+      likedPlaylistId.value =
+          likedPlaylist?.id || null
+
+      likedPlaylistCover.value =
+          likedPlaylist?.coverImgUrl || ''
+
+      likedPlaylistName.value =
+          likedPlaylist?.name || '我喜欢的音乐'
     }
 
     if (scRes.status === 'fulfilled') {
       const raw = scRes.value
       subcount.value =
-        raw?.data && typeof raw.data === 'object' && raw.data.createdPlaylistCount != null
-          ? raw.data
-          : raw
+          raw?.data && typeof raw.data === 'object' && raw.data.createdPlaylistCount != null
+              ? raw.data
+              : raw
     }
 
     if (fuRes.status === 'fulfilled') followUsers.value = pickFollowUsers(fuRes.value)
@@ -338,8 +375,8 @@ async function loadMine() {
     const failed = [dRes, plRes, scRes, fuRes, liRes, arRes, alRes].filter((r) => r.status === 'rejected')
     if (failed.length === 7) {
       pageError.value =
-        failed[0].reason?.message ||
-        '个人数据全部加载失败，请确认已登录且 Enhanced 接口可用。'
+          failed[0].reason?.message ||
+          '个人数据全部加载失败，请确认已登录且 Enhanced 接口可用。'
     }
   } catch (e) {
     pageError.value = e?.message || '加载失败'
@@ -373,15 +410,15 @@ async function onRefreshLogin() {
 }
 
 watch(
-  () => [store.getters.isLoggedIn, store.getters.userId],
-  ([ok, uid]) => {
-    if (ok && uid) loadMine()
-    else {
-      resetLists()
-      loading.value = false
-    }
-  },
-  { immediate: true }
+    () => [store.getters.isLoggedIn, store.getters.userId],
+    ([ok, uid]) => {
+      if (ok && uid) loadMine()
+      else {
+        resetLists()
+        loading.value = false
+      }
+    },
+    {immediate: true}
 )
 </script>
 
@@ -499,6 +536,47 @@ watch(
   line-height: 1.6;
 }
 
+.mine-liked-card {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 16px;
+  border-radius: 14px;
+  background: #fafafa;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.25s ease;
+  border: 1px solid #f0f0f0;
+}
+
+.mine-liked-card:hover {
+  background: #f5f5f5;
+  transform: translateY(-2px);
+}
+
+.mine-liked-cover {
+  width: 110px;
+  height: 110px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #eee;
+}
+
+.mine-liked-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mine-liked-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+}
+
 .mine__inline-link {
   color: var(--wyy-red, #c62828);
   font-weight: 500;
@@ -578,6 +656,17 @@ watch(
   min-width: 0;
 }
 
+.mine__follow-avatarbaf{
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #eee;
+  flex-shrink: 0;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
 .mine__follow-avatar {
   width: 40px;
   height: 40px;
@@ -585,6 +674,8 @@ watch(
   object-fit: cover;
   background: #eee;
   flex-shrink: 0;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
 }
 
 .mine__follow-name {

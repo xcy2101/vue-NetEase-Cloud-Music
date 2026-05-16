@@ -72,10 +72,11 @@ function findLikedPlaylist(list) {
 
   // 兜底
   return list.find(
-    item =>
-      /我喜欢的音乐|我喜欢的歌|liked/i.test(item?.name || '')
+      item =>
+          /我喜欢的音乐|我喜欢的歌|liked/i.test(item?.name || '')
   ) || null
 }
+
 function pickPlaylists(body) {
   if (!body) return []
   return body.playlist || body.playlists || []
