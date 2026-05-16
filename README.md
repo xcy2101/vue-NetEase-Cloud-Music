@@ -1,2 +1,25 @@
 # vue-NetEase-Cloud-Music
 这是一个基于vue3+vuex+node.js的网易云音乐项目，api参考NeteaseCloudMusicApiEnhanced
+
+## Project setup
+```
+npm install
+```
+
+### Compiles and hot-reloads for development
+```
+npm run serve
+```
+
+### Compiles and minifies for production
+```
+npm run build
+```
+
+### Lints and fixes files
+```
+npm run lint
+```
+
+### Customize configuration
+See [Configuration Reference](https://cli.vuejs.org/config/).
