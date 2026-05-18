@@ -47,6 +47,7 @@ import { useStore } from 'vuex'
 import { fetchPlaylistDetail } from '@/api/music'
 import { neteaseImageUrl } from '@/utils/netease'
 
+
 const route = useRoute()
 const store = useStore()
 const loading = ref(true)
@@ -86,6 +87,8 @@ function artistNames(track) {
 function playAt(index) {
   store.dispatch('player/playQueue', { tracks: tracks.value, startIndex: index })
 }
+
+
 
 async function load(id) {
   loading.value = true

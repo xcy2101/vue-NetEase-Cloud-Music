@@ -51,3 +51,14 @@ export function fetchPersonalized(limit = 10) {
 export function fetchPersonalizedNewsong(limit = 10) {
   return request.get('/personalized/newsong', { params: { limit } })
 }
+
+/** 获取歌词*/
+export function fetchLyric(id) {
+
+  return request.get('/lyric', {
+    params: {
+      id,
+      timestamp: Date.now()
+    }
+  })
+}

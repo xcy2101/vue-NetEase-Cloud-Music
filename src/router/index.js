@@ -66,6 +66,12 @@ const routes = [
         path: 'login',
         name: 'login',
         component: () => import(/* webpackChunkName: "auth" */ '@/views/auth/LoginView.vue')
+      },
+      {
+        path: 'lyric',
+        name: 'lyric',
+        component: () =>
+            import('@/views/playlist/LyricView.vue')
       }
     ]
   }

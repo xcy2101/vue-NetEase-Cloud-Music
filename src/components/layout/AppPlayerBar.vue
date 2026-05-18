@@ -15,6 +15,7 @@
       :src="coverSrc"
       alt=""
       referrerpolicy="no-referrer"
+      @click="goLyric"
     />
     <div v-else class="player__cover player__cover--ph" aria-hidden="true" />
 
@@ -67,10 +68,11 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useStore } from 'vuex'
 import { fetchSongUrlV1 } from '@/api/music'
 import { neteaseImageUrl } from '@/utils/netease'
+import { useRouter } from 'vue-router'
 
 const store = useStore()
 const audioRef = ref(null)
-
+const router = useRouter()
 const currentTrack = computed(() => store.getters['player/currentTrack'])
 const paused = computed(() => store.state.player.paused)
 const volume = computed(() => store.state.player.volume)
@@ -126,6 +128,12 @@ function onTimeUpdate() {
   store.commit('player/setTimeMeta', {
     currentTime: a.currentTime,
     duration: a.duration || store.state.player.duration
+  })
+}
+
+function goLyric() {
+  router.push({
+    name: 'lyric'
   })
 }
 
