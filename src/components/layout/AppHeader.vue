@@ -22,22 +22,32 @@
     </div>
     <div class="header__auth">
       <template v-if="isLoggedIn">
-        <router-link :to="{ name: 'mine' }" class="header__user">
-          <img
-            v-if="avatarSrc"
-            class="header__avatar"
-            :src="avatarSrc"
-            alt=""
-            referrerpolicy="no-referrer"
-          />
-          <span v-else class="header__avatar header__avatar--ph" aria-hidden="true">{{
-            displayInitial
-          }}</span>
-          <span class="header__name">{{ displayName }}</span>
-        </router-link>
-        <button type="button" class="header__linkish" @click="logout">退出</button>
+        <div class="header__menu">
+          <div class="header__user">
+            <img
+                v-if="avatarSrc"
+                class="header__avatar"
+                :src="avatarSrc"
+                alt=""
+                referrerpolicy="no-referrer"
+            />
+            <span v-else class="header__avatar header__avatar--ph" aria-hidden="true">{{ displayInitial }}</span>
+            <span class="header__name">{{ displayName }}</span>
+          </div>
+          <!-- 下拉菜单 -->
+          <div class="header__dropdown">
+            <router-link :to="{ name: 'mine' }" class="header__dropdown-item">
+              我的主页
+            </router-link>
+            <button type="button" class="header__dropdown-item header__dropdown-btn" @click="logout">
+              退出登录
+            </button>
+          </div>
+        </div>
       </template>
-      <router-link v-else to="/login" class="header__link">登录</router-link>
+      <router-link v-else to="/login" class="header__link">
+        登录
+      </router-link>
     </div>
   </header>
 </template>
@@ -177,6 +187,64 @@ function submitSearch() {
 
 .header__user:hover .header__name {
   color: var(--wyy-red);
+}
+
+.header__menu {
+  position: relative;
+}
+
+.header__user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.header__dropdown {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  width: 150px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow:
+      0 10px 30px rgba(0,0,0,.12);
+  padding: 8px 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all .22s ease;
+  z-index: 999;
+}
+
+/* hover显示 */
+.header__menu:hover .header__dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.header__dropdown-item {
+  width: 100%;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border: none;
+  background: transparent;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.header__dropdown-item:hover {
+  background: #f5f5f5;
+}
+
+.header__dropdown-btn {
+  text-align: left;
 }
 
 .header__avatar {
